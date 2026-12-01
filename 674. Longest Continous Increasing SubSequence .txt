@@ -1,0 +1,25 @@
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var findLengthOfLCIS = function(nums) {
+    let x = 0
+    let max=0
+    for(let i =0;i<nums.length;i++){
+        if(x>max){
+            max= x
+            
+        }
+        x=0
+        for(let j=i;j<nums.length-1;j++){
+            
+            if(nums[j]<nums[j+1]){
+                x++
+            }
+            else{
+                break
+            }
+        }
+    }
+    return max+1
+};
