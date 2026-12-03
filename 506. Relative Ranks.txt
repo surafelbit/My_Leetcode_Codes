@@ -1,0 +1,28 @@
+/**
+ * @param {number[]} score
+ * @return {string[]}
+ */
+var findRelativeRanks = function(score) {
+    let result=[]
+    let f = [...score].sort((a,b)=>(b-a))
+    for(let i=0;i<score.length; i++){
+       if(score[i]==f[0]){
+        result.push("Gold Medal")
+       }
+       else if(score[i]==f[1]){
+         result.push("Silver Medal")
+       }
+       else if(score[i]==f[2]){
+        result.push("Bronze Medal")
+       }
+       else{
+        for(let j=0;j<f.length;j++){
+            if(score[i]==f[j]){
+                result.push(String(j+1))
+            }
+        }
+       }
+    }
+    return result
+  
+};
