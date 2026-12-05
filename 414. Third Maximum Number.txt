@@ -1,0 +1,19 @@
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var thirdMax = function(nums) {
+let map={}
+let b= [...nums].sort(((a,b)=>(b-a)))
+let count = 0
+for(let i =0;i<b.length;i++){
+    if(!map[b[i]]){
+   count++
+   map[b[i]]=1
+    }
+    if(count==3){
+   return b[i]
+    }
+}
+return b[0]
+};
