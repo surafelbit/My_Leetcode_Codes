@@ -1,0 +1,20 @@
+/**
+ * @param {number[]} arr
+ * @return {number[]}
+ */
+var arrayRankTransform = function(arr) {
+    let b = [...arr].sort((a,b)=>(a-b))
+    let result = []
+   let map= new Map()
+   let count = 0
+    for(let i=0;i<b.length;i++){
+        if(!map.get(b[i])){
+            count++
+         map.set(b[i], count)
+        }
+    }
+    for (let i=0;i<arr.length;i++){
+        result.push(map.get(arr[i]))
+    }
+    return result
+};
