@@ -1,0 +1,43 @@
+/**
+ * @param {string} paragraph
+ * @param {string[]} banned
+ * @return {string}
+ */
+var mostCommonWord = function(paragraph, banned) {
+    
+    let x = paragraph.replace(/[^a-zA-Z ]/g, " ")
+
+    console.log(x)
+    let b = x.split(" ")
+    console.log(b)
+    let map={}
+    let status = true
+  
+    for(let i = 0;i<b.length;i++){
+        if(b[i].toLowerCase()!=" " && b[i].toLowerCase()!="" ){
+         if(!map[b[i].toLowerCase()]){
+            map[b[i].toLowerCase()]=1
+         }
+         else{
+            map[b[i].toLowerCase()]++
+         }
+        }
+    }
+    for (let j=0;j<banned.length;j++){
+       for(let t in map){
+        if(t==banned[j]){
+            delete map[banned[j]]
+        }
+       } 
+    }
+    let max=0
+    let result 
+    for(let x in map){
+      if(map[x]>max){
+        max=map[x]
+        result=x
+      }
+    }
+    console.log(map)
+    return result
+};
