@@ -1,0 +1,24 @@
+/**
+ * @param {number} n
+ * @return {number}
+ */
+var reverseBits = function(n) {
+let holder = new Array(32).fill(0)
+let f=0
+let sum=0
+let t = 31
+while(n>0){
+f = n%2
+n = Math.floor(n/2)
+holder[t]=f
+t--
+}
+let some=new Array(32)
+for(let i=0;i<holder.length;i++){
+some[31-i]=holder[i]
+}
+for(let i=0;i<some.length;i++){
+sum = sum + some[i]*(2**(31-i))
+}
+return sum
+};
