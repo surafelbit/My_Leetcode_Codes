@@ -1,0 +1,22 @@
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var findNumbers = function(nums) {
+    let counte=0
+    let countc=0
+   for(let i=0;i<nums.length;i++){
+  
+    for(let j=0;j<String(nums[i]).length;j++){
+ 
+      counte++
+    
+   
+    }
+    if(counte%2==0){
+        countc++
+    }
+    counte=0
+   } 
+   return countc
+};
