@@ -1,0 +1,37 @@
+/**
+ * @param {string} word
+ * @return {boolean}
+ */
+var detectCapitalUse = function(word) {
+    let stat = true
+    if(word[0].charCodeAt(0)>=97){
+      for(let i= 0 ; i<word.length;i++){
+        console.log(word[i].charCodeAt(0))
+        if(word[i].charCodeAt(0)<97){
+            return false
+        }
+    }  
+    }
+    let counter = 0
+    let another = 1
+    if( word[0].charCodeAt(0)<=90 && word.length>2){
+      
+    for(let i= 1 ; i<word.length;i++){
+        if(word[i].charCodeAt(0)>90){
+          counter++
+        }
+        else{
+            another++
+        }
+        if(another>1 && counter>0){
+            return false
+        }
+    }}
+    if(word.length > 1 && word[0].charCodeAt(0)<=90 && word[1].charCodeAt(0)<=90){
+        for(let i=2;i<word.length;i++){
+            if(word[i].charCodeAt(0)>=97){
+return false        } 
+        }
+    }
+    return true
+};
