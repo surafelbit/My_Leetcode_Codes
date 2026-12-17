@@ -1,0 +1,27 @@
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} head
+ * @return {number}
+ */
+var getDecimalValue = function(head) {
+   let count =0
+let current=head
+let current2= head
+while(current!=null){
+count++
+current = current.next
+}
+count--
+let result = 0
+while(current2!=null){
+result = result + current2.val*(2**count);
+count--
+current2= current2.next
+}
+return result; }
