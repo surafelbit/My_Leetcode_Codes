@@ -1,0 +1,16 @@
+/**
+ * @param {string} s
+ * @return {string}
+ */
+var reverseWords = function(s) {
+    let x = s.split(" ")
+    let word = ""
+    for(let i=0;i<x.length;i++){
+        for(let j=x[i].length-1; j>=0;j--){
+        word = word + x[i][j]
+        }
+        word = word + " "
+    }
+ 
+    return  word.trimEnd()
+};
