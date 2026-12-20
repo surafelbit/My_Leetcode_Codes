@@ -1,0 +1,30 @@
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} head
+ * @return {ListNode}
+ */
+var deleteDuplicates = function(head) {
+let current = head
+if(head==null){
+    return head
+}
+    let value = current.val
+    let some = current.next
+
+while(current!=null){
+    while(some && some.val==value){
+        some = some.next
+    }
+    current.next=some
+    value=some?.val
+    some = some?.next
+    current=current.next
+}
+return head
+};
