@@ -1,0 +1,30 @@
+/**
+ * @param {string} s
+ * @param {string} t
+ * @return {boolean}
+ */
+var isSubsequence = function(s, t) {
+    let count = 0
+  for(let i=0;i<s.length;i++){
+     let v = 0
+    while(t.length &&  v<t.length){
+       
+if(s[i]==t[v]){
+t=t.slice(v+1)
+count++
+
+break
+    }
+    v++
+
+
+    }
+    
+  }
+  if(count==s.length){
+    return true
+  }
+  else{
+    return false
+  } 
+};
