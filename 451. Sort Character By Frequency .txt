@@ -1,0 +1,22 @@
+/**
+ * @param {string} s
+ * @return {string}
+ */
+var frequencySort = function(s) {
+    let map={}
+    for(let i=0;i<s.length;i++){
+        if(map[s[i]]){
+            map[s[i]]++
+        }else{
+            map[s[i]]=1
+        }
+    }
+    let sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+let result=""
+    for(let key in sorted){
+        for(let i=0;i<sorted[key][1]; i++){
+result=result+sorted[key][0]
+        }
+    }
+    return result
+};
