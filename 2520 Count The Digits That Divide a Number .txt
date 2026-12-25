@@ -1,0 +1,15 @@
+/**
+ * @param {number} num
+ * @return {number}
+ */
+var countDigits = function(num) {
+   let x = String(num)
+   let count = 0
+   console.log(x,x.length)
+   for(let i=0;i<x.length;i++){
+   if(num%Number(x[i])==0){
+    count++
+   }
+   } 
+   return count
+};
