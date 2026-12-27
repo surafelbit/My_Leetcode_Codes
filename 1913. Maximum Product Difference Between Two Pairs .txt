@@ -3,6 +3,25 @@
  * @return {number}
  */
 var maxProductDifference = function(nums) {
-   nums.sort((a,b)=>(a-b))
-    return (nums[nums.length-1]*(nums[nums.length-2]))-(nums[0]*nums[1])
+   let largest=0
+   let secondLargest=0
+   let lowest=Infinity
+   let secondLowest=Infinity
+   for (const num of nums){
+    if(num>largest){
+        secondLargest=largest
+        largest=num
+    }
+    else if(num>secondLargest){
+        secondLargest=num
+    }
+    if(num<lowest){
+        secondLowest=lowest
+        lowest=num
+
+    }else if(num<secondLowest){
+        secondLowest=num
+    }
+   }
+   return (largest*secondLargest) - (lowest*secondLowest)
 };
