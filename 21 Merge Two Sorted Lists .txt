@@ -1,0 +1,65 @@
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} list1
+ * @param {ListNode} list2
+ * @return {ListNode}
+ */
+var mergeTwoLists = function(list1, list2) {
+    
+    let current1=list1
+    let current2=list2 
+    let a = null
+    let b=a
+    if(!list1 && !list2){
+        return null
+    }
+    if(list1 && !list2){
+     return list1
+    }
+    if(list2 && !list1){
+        return list2
+    }
+    let tail 
+    
+     if(current1.val>=current2.val){
+      a= current2
+      tail=a
+      current2=current2.next
+      }
+      else{
+        a=current1
+        tail=a
+        current1=current1.next
+      }
+    while(current1||current2){
+      if(current1 && current2){
+      if(current1.val>=current2.val){
+      a.next=current2
+      current2=current2.next
+      a=a.next
+      }else{
+      a.next=current1
+      current1=current1.next
+      a=a.next
+      }
+      }
+      if(current1 && !current2){
+        a.next=current1
+        current1=current1.next
+        a=a.next
+      }
+      if(current2 && !current1){
+        a.next=current2
+        current2=current2.next
+        a=a.next
+      }
+    }
+    
+return tail
+};
