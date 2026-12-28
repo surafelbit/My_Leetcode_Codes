@@ -1,0 +1,27 @@
+/**
+ * @param {string} s
+ * @return {number}
+ */
+var maxDepth = function(s) {
+   let open="("
+   let close=")" 
+   let map={}
+   let count=0
+   let max=0
+   let stack=[]
+   for(let i=0;i<s.length;i++){
+
+    if(s[i]==open){
+       stack.push(s[i])
+       count=stack.length
+       if(count>max){
+        max=count
+       }
+    }
+    if(s[i]==close){
+        stack.pop()
+    
+    }
+   }
+   return max
+};
