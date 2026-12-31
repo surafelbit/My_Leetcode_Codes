@@ -1,0 +1,39 @@
+/**
+ * @param {string[]} words
+ * @param {string} chars
+ * @return {number}
+ */
+var countCharacters = function(words, chars) {
+  let map={}
+  let result = 0
+  for(let i=0;i<chars.length;i++){
+    if(!map[chars[i]]){
+        map[chars[i]]=1
+    }
+    else{
+        map[chars[i]]++
+    }
+
+  } 
+  for(let i=0;i<words.length;i++){
+    let mapB={}
+    for(let j=0;j<words[i].length;j++){
+    if(!mapB[words[i][j]]){
+        mapB[words[i][j]]=1
+    }
+    else{
+        mapB[words[i][j]]++
+    }
+    }
+    let stat=true
+    for (let x in mapB){
+        if(mapB[x]>map[x] || !map[x]){
+            stat=false
+        }
+    }
+    if(stat){
+        result = result + words[i].length
+    }
+  }
+  return result 
+};
