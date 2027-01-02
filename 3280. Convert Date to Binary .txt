@@ -1,0 +1,24 @@
+/**
+ * @param {string} date
+ * @return {string}
+ */
+var convertDateToBinary = function(date) {
+  const ex= date.split("-")
+  console.log(ex) 
+  let result=[]
+  for(let i=0;i<ex.length;i++){
+    let num = Number(ex[i])
+    let x
+    let y=[]
+    console.log(num,"num")
+    while(num>0){
+     x = num%2
+     y.push(x)
+     num=Math.floor(num/2)
+    }
+    y = y.reverse()
+    console.log(num,y,"thisis y")
+    result=[...result,y]
+  } 
+  return (result.map(x => x.join("")).join("-"))
+};
